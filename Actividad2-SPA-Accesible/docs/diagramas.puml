@@ -1,0 +1,49 @@
+@startuml
+title Diagrama de Componentes - Sistema de Gestión Académica Accesible (SGAA)
+
+package "Frontend SPA" {
+
+[Navbar]
+[Menú Lateral]
+[Breadcrumb]
+[Dashboard]
+[Detalle del Curso]
+[Formulario]
+[Perfil]
+[Botón Primario]
+[Campo de Texto]
+[Tarjeta]
+
+}
+
+package "Backend" {
+
+[API REST]
+
+}
+
+database "Base de Datos" {
+[BD Académica]
+}
+
+Navbar --> Dashboard
+Navbar --> Perfil
+
+Menú Lateral --> Dashboard
+Menú Lateral --> Detalle del Curso
+Menú Lateral --> Formulario
+Menú Lateral --> Perfil
+
+Dashboard --> Tarjeta
+Detalle del Curso --> Tarjeta
+Formulario --> Campo de Texto
+Formulario --> Botón Primario
+
+Dashboard --> API REST
+Detalle del Curso --> API REST
+Formulario --> API REST
+Perfil --> API REST
+
+API REST --> BD Académica
+
+@enduml
